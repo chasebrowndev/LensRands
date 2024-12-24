@@ -2,6 +2,7 @@
 using LensRands.LensUtils;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -22,7 +23,7 @@ namespace LensRands.Content.Items.Ammo
             Item.value = 10;
             Item.rare = ItemRarityID.Blue;
             Item.shoot = ModContent.ProjectileType<BounceFireArrowsProj>();
-            Item.shootSpeed = 3.25f;
+            Item.shootSpeed = 0.55f;
             Item.ammo = AmmoID.Arrow;
         }
         public override void AddRecipes()
@@ -49,19 +50,22 @@ namespace LensRands.Content.Items.Ammo
             Projectile.penetrate = -1;
             Projectile.ignoreWater = false;
             Projectile.tileCollide = true;
-            Projectile.extraUpdates = 1;
-            Projectile.timeLeft = 3600;
+            Projectile.extraUpdates = 2;
+            Projectile.timeLeft = 7200;
             Projectile.aiStyle = -1;
             Projectile.usesLocalNPCImmunity = true;
             DrawOriginOffsetY = -12; 
         }
+        public override void OnSpawn(IEntitySource source)
+        {
+            BouncesLeft = 3;
+        }
         public override void AI()
         {
-            if (Projectile.timeLeft == 600) { BouncesLeft = 3; }
             Projectile.rotation = Projectile.velocity.ToRotation() - MathHelper.ToRadians(90);
             Lighting.AddLight(Projectile.Center, color);
-            LensUtil.HomeOnEnemy(Projectile, 250, 16f, out _, false, 0.15f, true);
-            Projectile.velocity.Y += 0.05f;
+            LensUtil.HomeOnEnemy(Projectile, 250, 16f, out _, false, 0.025f, true);
+            Projectile.velocity.Y += 0.025f;
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
@@ -70,9 +74,8 @@ namespace LensRands.Content.Items.Ammo
                 BouncesLeft--;
                 LensUtil.ProjectileBounce(Projectile, oldVelocity, 0.8f, 0.8f);
                 Bakoom();
-                return false;
             }
-            return true;
+            return BouncesLeft <= 0;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
