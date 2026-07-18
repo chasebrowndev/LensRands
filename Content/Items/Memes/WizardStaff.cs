@@ -7,6 +7,7 @@ using System.IO;
 using Terraria.DataStructures;
 using Microsoft.Xna.Framework;
 using Terraria.Audio;
+using Terraria.Localization;
 
 namespace LensRands.Content.Items.Memes
 {
@@ -87,7 +88,7 @@ namespace LensRands.Content.Items.Memes
                         if (timetodie && WhoWeHit != -1)
                         {
                             Player victim = Main.player[WhoWeHit];
-                            victim.Hurt(PlayerDeathReason.ByCustomReason(Main.player[WhoWeHit].name + " got their penis exploded!"),victim.statLifeMax2/2,Projectile.direction);
+                            victim.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(Main.player[WhoWeHit].name + " got their penis exploded!")),victim.statLifeMax2/2,Projectile.direction);
                         }
                         else if (timetodie)
                         {
@@ -123,12 +124,12 @@ namespace LensRands.Content.Items.Memes
                 Player victim = Main.player[WhoWeHit];
                 if (!victim.dead)
                 {
-                    owner.KillMe(PlayerDeathReason.ByCustomReason(owner.name + " didn't kill with the memestaff!"), owner.statLifeMax2, Projectile.direction);
+                    owner.KillMe(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(owner.name + " didn't kill with the memestaff!")), owner.statLifeMax2, Projectile.direction);
                 }
             }
             else if (DoneFuckedUp)
             {
-                owner.KillMe(PlayerDeathReason.ByCustomReason(owner.name + " missed with the memestaff!"), owner.statLifeMax2, Projectile.direction);
+                owner.KillMe(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(owner.name + " missed with the memestaff!")), owner.statLifeMax2, Projectile.direction);
             }
         }
         public override bool OnTileCollide(Vector2 oldVelocity)

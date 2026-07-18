@@ -1278,6 +1278,11 @@ Mods: {
 					and alternate between inflicting Cursed Flames and Ichor.
 					'''
 			}
+
+			ForeignFruit: {
+				Tooltip: ""
+				DisplayName: Foreign Fruit
+			}
 		}
 
 		Projectiles: {
@@ -1445,6 +1450,11 @@ Mods: {
 			MartianShock: {
 				Description: Zap!
 				DisplayName: Martian Shock
+			}
+
+			ForeignFruitDebuff: {
+				Description: Mods.LensRands.Buffs.ForeignFruitDebuff.Description
+				DisplayName: Foreign Fruit Debuff
 			}
 		}
 

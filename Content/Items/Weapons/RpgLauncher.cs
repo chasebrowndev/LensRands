@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace LensRands.Content.Items.Weapons
@@ -33,7 +34,7 @@ namespace LensRands.Content.Items.Weapons
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            player.Hurt(PlayerDeathReason.ByCustomReason(player.name + " sold their soul to a guide hating demon!"), 20, 1, false, false, 30, false, 0, 0, 0);
+            player.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromLiteral(player.name + " sold their soul to a guide hating demon!")), 20, 1, false, false, 30, false, 0, 0, 0);
             return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }
     }
